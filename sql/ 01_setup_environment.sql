@@ -1,0 +1,16 @@
+USE ROLE ACCOUNTADMIN;
+
+CREATE WAREHOUSE crypto_wh
+WAREHOUSE_SIZE='XSMALL'
+AUTO_SUSPEND=60
+AUTO_RESUME=TRUE;
+
+CREATE DATABASE crypto_db;
+
+CREATE SCHEMA crypto_db.bronze;
+CREATE SCHEMA crypto_db.silver;
+CREATE SCHEMA crypto_db.gold;
+CREATE SCHEMA crypto_db.audit;
+
+USE WAREHOUSE crypto_wh;
+USE DATABASE crypto_db;
